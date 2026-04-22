@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramen Randevusu 🍜</title>
+
+<style>
+body {
+    background-color: #ffe6f2;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    z-index: 10;
+}
+
+h1 {
+    color: #ff4d94;
+    font-size: 1.6rem;
+    padding: 0 20px;
+}
+
+.btn {
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#btnYes {
+    background-color: #ff80b3;
+    color: white;
+    font-size: 1.2rem;
+    padding: 15px 40px;
+    box-shadow: 0 5px 15px rgba(255, 128, 179, 0.4);
+}
+
+#btnNo {
+    background-color: #f2f2f2;
+    color: #888;
+    font-size: 1rem;
+    padding: 12px 30px;
+    margin-top: 10px;
+}
+
+.emojis {
+    font-size: 4rem;
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="emojis" id="emoji-container">🍜💖🥺</div>
+    <h1 id="question">Bu Cuma benimle ramen yemeye gelir misin? (kahve de olur)</h1>
+    <button class="btn" id="btnYes">Evetttt! 😍</button><br>
+    <button class="btn" id="btnNo">Hayır 😔</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const btnYes = document.getElementById('btnYes');
+const btnNo = document.getElementById('btnNo');
+const question = document.getElementById('question');
+const emojis = document.getElementById('emoji-container');
+
+const noTexts = [
+"Hayır 😔",
+"Emin misin? 🥺",
+"Bir daha düşün...",
+"Ama ramen diyorum! 🍜",
+"Lütfeeeennn 😭",
+"Kalbimi kırıyorsun 💔",
+"Son kararın mı?",
+"Mecbur evet diyeceksin :)"
+];
+
+let noCount = 0;
+let yesSize = 1.2;
+
+btnNo.addEventListener('click', () => {
+    noCount++;
+    if (noCount < noTexts.length) {
+        btnNo.innerText = noTexts[noCount];
+    }
+
+    yesSize += 0.4;
+    btnYes.style.fontSize = yesSize + "rem";
+});
+
+btnYes.addEventListener('click', () => {
+
+    question.innerHTML = "YUPPİİİ 🥳🍜 Cuma ramen partisiii! (kahve de olur)";
+    emojis.innerHTML = "💖🍜🥰";
+
+    // KONFETİ PATLAMASI
+    confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+});
+
+// KALP YAĞMURU
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
